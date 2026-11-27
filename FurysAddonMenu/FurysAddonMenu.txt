@@ -1,0 +1,11 @@
+## Title: Fury's Addons Menu
+## Description: Library for Fury's addons: the Fury sidebar's key (Controls > Keybindings > Fury's Addons) and its saved settings. Optional for Fury's addons.
+## Author: Furyous
+## Version: 1.2.0
+## AddOnVersion: 120
+## IsLibrary: true
+## APIVersion: 101051 101052
+## SavedVariables: FurysAddonMenu_SV
+
+FurysAddonMenu.lua
+Bindings.xml

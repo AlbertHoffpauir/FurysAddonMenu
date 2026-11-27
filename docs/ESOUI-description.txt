@@ -1,0 +1,38 @@
+[QUOTE][B]AI disclosure:[/B] This addon's code was written with the assistance of an AI coding assistant (Claude by Anthropic), working from my designs and instructions. I test every release in game on my own characters before it goes up, and I maintain it. Please report any problem in the comments.
+
+[COLOR="#A08CFF"][B]Credits[/B][/COLOR]
+[LIST]
+[*][COLOR="#B4B0D8"]Game API details from the ESOUI wiki and ZeniMax's ESO UI source code.[/COLOR]
+[*][COLOR="#B4B0D8"]License: PolyForm Noncommercial 1.0.0. Free to use and share; selling it needs a separate license from the author.[/COLOR]
+[/LIST][/QUOTE]
+
+[CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Addons Menu[/B][/COLOR][/FONT][/SIZE]
+[SIZE="3"][COLOR="#5CC2FF"][I]The small library behind the Fury sidebar.[/I][/COLOR][/SIZE][/CENTER]
+
+A small library for [B]Fury's addons[/B]. It holds the one key of the Fury sidebar and the sidebar's saved settings, so the key shows once in Controls > Keybindings and your sidebar keeps its place, however many Fury addons you have installed.
+
+[B]On its own it does nothing you can see.[/B] Fury's addons work without it, but with it the sidebar gets its key and remembers its settings.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What it holds[/B][/COLOR][/FONT][/SIZE]
+[LIST]
+[*][COLOR="#A08CFF"][B]The key.[/B][/COLOR]  "Show or hide the Fury sidebar", under Fury's Addons in Controls > Keybindings. It does the same as typing [FONT="Courier New"][B]/fury[/B][/FONT].
+[*][COLOR="#A08CFF"][B]The sidebar's settings.[/B][/COLOR]  Shown or hidden, where it sits, row or column, icon size, locked, hidden in combat. One set for the whole PC.
+[*][COLOR="#A08CFF"][B]The list of your Fury addons.[/B][/COLOR]  Each installed Fury addon puts itself on it, so the sidebar and each window's title bar show one icon per Fury addon you have.
+[/LIST]
+The sidebar itself, [FONT="Courier New"][B]/fury[/B][/FONT] and [FONT="Courier New"][B]/fury menu[/B][/FONT] come with the Fury addons. Everything starts turned off.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Used by[/B][/COLOR][/FONT][/SIZE]
+[LIST]
+[*][URL="https://www.esoui.com/downloads/info5063.html"][B]Fury's Guild Toolset[/B][/URL]
+[*][URL="https://www.esoui.com/downloads/info5078.html"][B]Fury's Character Tracker[/B][/URL]
+[*][URL="https://www.esoui.com/downloads/info5099.html"][B]Fury's Inventory Ledger[/B][/URL]
+[*][URL="https://www.esoui.com/downloads/info5106.html"][B]Fury's Account Sync[/B][/URL]
+[*][URL="https://www.esoui.com/downloads/info5115.html"][B]Fury's Quality of Life[/B][/URL]
+[/LIST]
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]For addon authors[/B][/COLOR][/FONT][/SIZE]
+Made for Fury's addons, and it may change with them. To use it, add [FONT="Courier New"]FurysAddonMenu>=120[/FONT] to your DependsOn or OptionalDependsOn line. The global [FONT="Courier New"]FurysAddonMenu[/FONT] has [FONT="Courier New"]entries[/FONT] (keyed by display name: name, open, settings, glyph), [FONT="Courier New"]sv[/FONT] (the sidebar's saved settings) and [FONT="Courier New"]Toggle()[/FONT].
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Bugs, ideas and source[/B][/COLOR][/FONT][/SIZE]
+Bug reports and ideas are welcome in the comments.
+Source code: [URL="https://github.com/AlbertHoffpauir/FurysAddonMenu"]GitHub[/URL]

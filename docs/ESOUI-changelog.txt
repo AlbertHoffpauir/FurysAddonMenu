@@ -1,0 +1,14 @@
+[B]1.2.0[/B]
+[LIST]
+[*][B]Its own download.[/B] Fury's Addons Menu used to ship as a small folder inside every Fury addon. It is now a library of its own, and Fury's addons list it as an optional library. Your sidebar settings and your key carry over.
+[/LIST]
+
+[B]1.1.0[/B]
+[LIST]
+[*]The sidebar's settings (shown, place, row or column, size, locked, hidden in combat) are saved here, one set for the whole PC.
+[/LIST]
+
+[B]1.0.0[/B]
+[LIST]
+[*]One key for the Fury sidebar, "Show or hide the Fury sidebar", under Fury's Addons in Controls > Keybindings.
+[/LIST]
