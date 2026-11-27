@@ -2,21 +2,23 @@
 
 **AI disclosure:** This addon's code was written with the assistance of an AI coding assistant (Claude by Anthropic), working from my designs and instructions. I test every release in game on my own characters before it goes up, and I maintain it. Please report any problem in the comments on ESOUI or in the issues here.
 
-A small library for **Fury's addons** in The Elder Scrolls Online. It holds the one key of the Fury sidebar and the sidebar's saved settings, so the key shows once in Controls > Keybindings and your sidebar keeps its place, however many Fury addons you have installed.
+A library for **Fury's addons** in The Elder Scrolls Online. It runs the **Fury sidebar**: a slim bar with one icon per Fury addon you have installed, the `/fury` addons list, and the other Fury addons' icons in each Fury window's title bar, so any of them is one click away.
 
-On its own it does nothing you can see. Fury's addons work without it, but with it the sidebar gets its key and remembers its settings.
+It is optional for Fury's addons. They work fully without it, just without the sidebar, `/fury` and those title-bar icons.
 
 ## Downloads
 
-Get it from ESOUI or Minion: search for "Fury's Addons Menu". The same files are in [`FurysAddonMenu/`](FurysAddonMenu/) here, and as [FurysAddonMenu-1.2.0.zip](https://github.com/AlbertHoffpauir/FurysAddonMenu/raw/main/downloads/FurysAddonMenu-1.2.0.zip). To install by hand, copy the `FurysAddonMenu` folder to `Documents/Elder Scrolls Online/live/AddOns/`.
+Get it from ESOUI or Minion: search for "Fury's Addons Menu". The same files are in [`FurysAddonMenu/`](FurysAddonMenu/) here, and as [FurysAddonMenu-1.3.0.zip](https://github.com/AlbertHoffpauir/FurysAddonMenu/raw/main/downloads/FurysAddonMenu-1.3.0.zip). To install by hand, copy the `FurysAddonMenu` folder to `Documents/Elder Scrolls Online/live/AddOns/`.
 
-## What it holds
+## What it does
 
-- **The key** "Show or hide the Fury sidebar", under Fury's Addons in Controls > Keybindings. It does the same as typing `/fury`.
-- **The sidebar's settings**: shown or hidden, where it sits, row or column, icon size, locked, hidden in combat, shown without the cursor. One set for the whole PC, saved in `SavedVariables/FurysAddonMenu.lua`.
-- **The list** the installed Fury addons put themselves on, so the sidebar and each window's title bar show one icon per Fury addon you have.
+- **The sidebar.** `/fury` shows or hides it. Left-click an icon to open that addon, right-click for its settings, drag its violet line to move it. A column or a row, small or big icons, lock in place, hide in combat, and shown only with the cursor out unless you ask for it all the time.
+- **The addons list.** `/fury menu`, or the sidebar's gear: every installed Fury addon with an Open and a Settings button, and the sidebar's options.
+- **Title-bar icons.** Each Fury window shows the other Fury addons you have as small icons next to its name.
+- **One key**, "Show or hide the Fury sidebar", under Fury's Addons in Controls > Keybindings.
+- **One set of settings** for the whole PC, saved in `SavedVariables/FurysAddonMenu.lua`.
 
-The sidebar itself, the `/fury` command and the `/fury menu` window come with the Fury addons. Everything starts turned off.
+Everything starts turned off.
 
 ## Used by
 
@@ -28,11 +30,11 @@ The sidebar itself, the `/fury` command and the `/fury menu` window come with th
 
 ## For addon authors
 
-Other addons are welcome to use it, but it is made for Fury's addons and may change with them. Add `FurysAddonMenu>=120` to your `## DependsOn:` or `## OptionalDependsOn:` line. The global `FurysAddonMenu` has:
+Other addons are welcome to use it, but it is made for Fury's addons and may change with them. Add `FurysAddonMenu>=130` to your `## DependsOn:` or `## OptionalDependsOn:` line, then:
 
-- `entries`: a table keyed by display name, each `{ name, open, settings, glyph }` (two functions and a texture path).
-- `sv`: the sidebar's saved settings, ready after this library's `EVENT_ADD_ON_LOADED`.
-- `Toggle()`: shows or hides the sidebar (the key calls it).
+- `FurysAddonMenu:Register({ name = "My Addon", glyph = "path/to/icon_up.dds", open = function() ... end, settings = function() ... end })` once while your addon loads. The sidebar and the list are built when the first character enters the world.
+- `FurysAddonMenu:TitleIcons(window, { skip = "My Addon", label = titleLabel, version = versionLabel, rightOf = leftmostRightControl, reserve = 0, start = startButton })` puts the other registered addons' icons in a window's title bar the first time it shows.
+- `FurysAddonMenu.Toggle()` shows or hides the sidebar; `FurysAddonMenu.Menu()` opens or closes the list.
 
 ## Repository layout
 

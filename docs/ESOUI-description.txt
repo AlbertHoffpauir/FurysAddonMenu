@@ -7,19 +7,21 @@
 [/LIST][/QUOTE]
 
 [CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Addons Menu[/B][/COLOR][/FONT][/SIZE]
-[SIZE="3"][COLOR="#5CC2FF"][I]The small library behind the Fury sidebar.[/I][/COLOR][/SIZE][/CENTER]
+[SIZE="3"][COLOR="#5CC2FF"][I]The Fury sidebar and addons list, in one place.[/I][/COLOR][/SIZE][/CENTER]
 
-A small library for [B]Fury's addons[/B]. It holds the one key of the Fury sidebar and the sidebar's saved settings, so the key shows once in Controls > Keybindings and your sidebar keeps its place, however many Fury addons you have installed.
+A library for [B]Fury's addons[/B]. It runs the [B]Fury sidebar[/B]: a slim bar with one icon per Fury addon you have installed, the [FONT="Courier New"][B]/fury[/B][/FONT] addons list, and the other Fury addons' icons in each Fury window's title bar, so any of them is one click away.
 
-[B]On its own it does nothing you can see.[/B] Fury's addons work without it, but with it the sidebar gets its key and remembers its settings.
+[B]Optional for Fury's addons.[/B] They work fully without it, just without the sidebar, [FONT="Courier New"][B]/fury[/B][/FONT] and those title-bar icons.
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What it holds[/B][/COLOR][/FONT][/SIZE]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What it does[/B][/COLOR][/FONT][/SIZE]
 [LIST]
-[*][COLOR="#A08CFF"][B]The key.[/B][/COLOR]  "Show or hide the Fury sidebar", under Fury's Addons in Controls > Keybindings. It does the same as typing [FONT="Courier New"][B]/fury[/B][/FONT].
-[*][COLOR="#A08CFF"][B]The sidebar's settings.[/B][/COLOR]  Shown or hidden, where it sits, row or column, icon size, locked, hidden in combat. One set for the whole PC.
-[*][COLOR="#A08CFF"][B]The list of your Fury addons.[/B][/COLOR]  Each installed Fury addon puts itself on it, so the sidebar and each window's title bar show one icon per Fury addon you have.
+[*][COLOR="#A08CFF"][B]The sidebar.[/B][/COLOR]  [FONT="Courier New"][B]/fury[/B][/FONT] shows or hides it. Left-click an icon to open that addon, right-click for its settings, drag its violet line to move it. A column or a row, small or big icons, lock in place, hide in combat, and shown only with the cursor out unless you ask for it all the time.
+[*][COLOR="#A08CFF"][B]The addons list.[/B][/COLOR]  [FONT="Courier New"][B]/fury menu[/B][/FONT], or the sidebar's gear: every installed Fury addon with an Open and a Settings button, and the sidebar's options.
+[*][COLOR="#A08CFF"][B]Title-bar icons.[/B][/COLOR]  Each Fury window shows the other Fury addons you have as small icons next to its name.
+[*][COLOR="#A08CFF"][B]One key.[/B][/COLOR]  "Show or hide the Fury sidebar", under Fury's Addons in Controls > Keybindings.
+[*][COLOR="#A08CFF"][B]One set of settings[/B][/COLOR] for the whole PC.
 [/LIST]
-The sidebar itself, [FONT="Courier New"][B]/fury[/B][/FONT] and [FONT="Courier New"][B]/fury menu[/B][/FONT] come with the Fury addons. Everything starts turned off.
+Everything starts turned off.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Used by[/B][/COLOR][/FONT][/SIZE]
 [LIST]
@@ -31,7 +33,7 @@ The sidebar itself, [FONT="Courier New"][B]/fury[/B][/FONT] and [FONT="Courier N
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]For addon authors[/B][/COLOR][/FONT][/SIZE]
-Made for Fury's addons, and it may change with them. To use it, add [FONT="Courier New"]FurysAddonMenu>=120[/FONT] to your DependsOn or OptionalDependsOn line. The global [FONT="Courier New"]FurysAddonMenu[/FONT] has [FONT="Courier New"]entries[/FONT] (keyed by display name: name, open, settings, glyph), [FONT="Courier New"]sv[/FONT] (the sidebar's saved settings) and [FONT="Courier New"]Toggle()[/FONT].
+Made for Fury's addons, and it may change with them. Add [FONT="Courier New"]FurysAddonMenu>=130[/FONT] to your DependsOn or OptionalDependsOn line, then call [FONT="Courier New"]FurysAddonMenu:Register({ name, glyph, open, settings })[/FONT] once while your addon loads (glyph is an _up.dds texture, open and settings are functions). [FONT="Courier New"]FurysAddonMenu:TitleIcons(window, opts)[/FONT] adds the other addons' icons to a window's title bar.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Bugs, ideas and source[/B][/COLOR][/FONT][/SIZE]
 Bug reports and ideas are welcome in the comments.
