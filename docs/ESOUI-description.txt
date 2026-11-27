@@ -33,7 +33,7 @@ Everything starts turned off.
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]For addon authors[/B][/COLOR][/FONT][/SIZE]
-Made for Fury's addons, and it may change with them. Add [FONT="Courier New"]FurysAddonMenu>=130[/FONT] to your DependsOn or OptionalDependsOn line, then call [FONT="Courier New"]FurysAddonMenu:Register({ name, glyph, open, settings })[/FONT] once while your addon loads (glyph is an _up.dds texture, open and settings are functions). [FONT="Courier New"]FurysAddonMenu:TitleIcons(window, opts)[/FONT] adds the other addons' icons to a window's title bar.
+Made for Fury's addons, and it may change with them. Add [FONT="Courier New"]FurysAddonMenu>=130[/FONT] to your DependsOn line, or plain [FONT="Courier New"]FurysAddonMenu[/FONT] to your OptionalDependsOn line (no version checks there; test that it exists before use). Then call [FONT="Courier New"]FurysAddonMenu:Register({ name, glyph, open, settings })[/FONT] once while your addon loads (glyph is an _up.dds texture, open and settings are functions). [FONT="Courier New"]FurysAddonMenu:TitleIcons(window, opts)[/FONT] adds the other addons' icons to a window's title bar.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Bugs, ideas and source[/B][/COLOR][/FONT][/SIZE]
 Bug reports and ideas are welcome in the comments.

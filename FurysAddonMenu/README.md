@@ -30,7 +30,7 @@ Everything starts turned off.
 
 ## For addon authors
 
-Other addons are welcome to use it, but it is made for Fury's addons and may change with them. Add `FurysAddonMenu>=130` to your `## DependsOn:` or `## OptionalDependsOn:` line, then:
+Other addons are welcome to use it, but it is made for Fury's addons and may change with them. Add `FurysAddonMenu>=130` to your `## DependsOn:` line, or plain `FurysAddonMenu` to your `## OptionalDependsOn:` line (the game checks no versions there; then test that `FurysAddonMenu` exists before you use it). Then:
 
 - `FurysAddonMenu:Register({ name = "My Addon", glyph = "path/to/icon_up.dds", open = function() ... end, settings = function() ... end })` once while your addon loads. The sidebar and the list are built when the first character enters the world.
 - `FurysAddonMenu:TitleIcons(window, { skip = "My Addon", label = titleLabel, version = versionLabel, rightOf = leftmostRightControl, reserve = 0, start = startButton })` puts the other registered addons' icons in a window's title bar the first time it shows.
