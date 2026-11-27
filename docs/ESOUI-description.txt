@@ -8,10 +8,12 @@
 
 [CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Addons Menu[/B][/COLOR][/FONT][/SIZE]
 [SIZE="3"][COLOR="#5CC2FF"][I]The Fury sidebar and addons list, in one place.[/I][/COLOR][/SIZE][/CENTER]
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [COLOR="#A08CFF"][B]Addons Menu[/B][/COLOR][/SIZE][/CENTER]
 
+[QUOTE][COLOR="#5CC2FF"][B]New:[/B][/COLOR] every Fury addon now requires this library. Minion 3 does not install libraries for you, so if a Fury addon stops loading after its update, install Fury's Addons Menu from here or in Minion.[/QUOTE]
 A library for [B]Fury's addons[/B]. It runs the [B]Fury sidebar[/B]: a slim bar with one icon per Fury addon you have installed, the [FONT="Courier New"][B]/fury[/B][/FONT] addons list, and the other Fury addons' icons in each Fury window's title bar, so any of them is one click away.
 
-[B]Optional for Fury's addons.[/B] They work fully without it, just without the sidebar, [FONT="Courier New"][B]/fury[/B][/FONT] and those title-bar icons.
+[B]Required by every Fury addon[/B], like LibAddonMenu-2.0. Minion 3 does not install libraries for you, so install it yourself from here or by searching for Fury's Addons Menu in Minion.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What it does[/B][/COLOR][/FONT][/SIZE]
 [LIST]
@@ -33,7 +35,7 @@ Everything starts turned off.
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]For addon authors[/B][/COLOR][/FONT][/SIZE]
-Made for Fury's addons, and it may change with them. Add [FONT="Courier New"]FurysAddonMenu>=130[/FONT] to your DependsOn line, or plain [FONT="Courier New"]FurysAddonMenu[/FONT] to your OptionalDependsOn line (no version checks there; test that it exists before use). Then call [FONT="Courier New"]FurysAddonMenu:Register({ name, glyph, open, settings })[/FONT] once while your addon loads (glyph is an _up.dds texture, open and settings are functions). [FONT="Courier New"]FurysAddonMenu:TitleIcons(window, opts)[/FONT] adds the other addons' icons to a window's title bar.
+Made for Fury's addons, and it may change with them. Add [FONT="Courier New"]FurysAddonMenu>=130[/FONT] to your DependsOn line, the same way Fury's addons do. Then call [FONT="Courier New"]FurysAddonMenu:Register({ name, glyph, open, settings })[/FONT] once while your addon loads (glyph is an _up.dds texture, open and settings are functions). [FONT="Courier New"]FurysAddonMenu:TitleIcons(window, opts)[/FONT] adds the other addons' icons to a window's title bar.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Bugs, ideas and source[/B][/COLOR][/FONT][/SIZE]
 Bug reports and ideas are welcome in the comments.

@@ -1,5 +1,8 @@
 # Fury's Addons Menu changelog
 
+## 1.3.1
+- Fury's addons now require this library (it used to be optional), so it shows in the game's Required Add-Ons list. No change to how it works.
+
 ## 1.3.0
 - **The Fury sidebar lives here now.** The sidebar, the `/fury` addons list and the title-bar icons used to be built by the Fury addons themselves, from a copy inside each one. That code now lives only in this library, and each Fury addon just puts itself on its list. Nothing changes on screen, and your sidebar settings and key carry over.
 

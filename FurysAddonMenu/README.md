@@ -2,13 +2,15 @@
 
 **AI disclosure:** This addon's code was written with the assistance of an AI coding assistant (Claude by Anthropic), working from my designs and instructions. I test every release in game on my own characters before it goes up, and I maintain it. Please report any problem in the comments on ESOUI or in the issues here.
 
+> **New:** every Fury addon now requires this library. Minion 3 does not install libraries for you, so if a Fury addon stops loading after its update, install Fury's Addons Menu from ESOUI or in Minion.
+
 A library for **Fury's addons** in The Elder Scrolls Online. It runs the **Fury sidebar**: a slim bar with one icon per Fury addon you have installed, the `/fury` addons list, and the other Fury addons' icons in each Fury window's title bar, so any of them is one click away.
 
-It is optional for Fury's addons. They work fully without it, just without the sidebar, `/fury` and those title-bar icons.
+Every Fury addon requires it, like LibAddonMenu-2.0. Install it from ESOUI or Minion; Minion 3 does not install libraries for you.
 
 ## Downloads
 
-Get it from ESOUI or Minion: search for "Fury's Addons Menu". The same files are in [`FurysAddonMenu/`](FurysAddonMenu/) here, and as [FurysAddonMenu-1.3.0.zip](https://github.com/AlbertHoffpauir/FurysAddonMenu/raw/main/downloads/FurysAddonMenu-1.3.0.zip). To install by hand, copy the `FurysAddonMenu` folder to `Documents/Elder Scrolls Online/live/AddOns/`.
+Get it from ESOUI or Minion: search for "Fury's Addons Menu". The same files are in [`FurysAddonMenu/`](FurysAddonMenu/) here, and as [FurysAddonMenu-1.3.1.zip](https://github.com/AlbertHoffpauir/FurysAddonMenu/raw/main/downloads/FurysAddonMenu-1.3.1.zip). To install by hand, copy the `FurysAddonMenu` folder to `Documents/Elder Scrolls Online/live/AddOns/`.
 
 ## What it does
 
@@ -30,7 +32,7 @@ Everything starts turned off.
 
 ## For addon authors
 
-Other addons are welcome to use it, but it is made for Fury's addons and may change with them. Add `FurysAddonMenu>=130` to your `## DependsOn:` line, or plain `FurysAddonMenu` to your `## OptionalDependsOn:` line (the game checks no versions there; then test that `FurysAddonMenu` exists before you use it). Then:
+Other addons are welcome to use it, but it is made for Fury's addons and may change with them. Add `FurysAddonMenu>=130` to your `## DependsOn:` line, the same way Fury's addons do. Then:
 
 - `FurysAddonMenu:Register({ name = "My Addon", glyph = "path/to/icon_up.dds", open = function() ... end, settings = function() ... end })` once while your addon loads. The sidebar and the list are built when the first character enters the world.
 - `FurysAddonMenu:TitleIcons(window, { skip = "My Addon", label = titleLabel, version = versionLabel, rightOf = leftmostRightControl, reserve = 0, start = startButton })` puts the other registered addons' icons in a window's title bar the first time it shows.
