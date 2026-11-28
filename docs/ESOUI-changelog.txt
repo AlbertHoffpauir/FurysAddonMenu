@@ -1,3 +1,10 @@
+[B]1.3.4[/B]
+[LIST]
+[*][B]Being retired.[/B] Fury's Command Center will replace this library soon. Each account sees one small pop-up about it, once. Nothing to do yet.
+[*]Fury's addons no longer require it: they list it as optional again and work normally without it (no sidebar, no [FONT="Courier New"][B]/fury[/B][/FONT], no title-bar icons).
+[*]Its name in the game's add-ons list is now "Fury's Addons Menu (Being retired)".
+[/LIST]
+
 [B]1.3.2[/B]
 [LIST]
 [*]Its saved settings now load the standard way (ZO_SavedVars), as ESOUI's reviewers asked. They are moved over by themselves the first time you log in, so nothing changes for you.

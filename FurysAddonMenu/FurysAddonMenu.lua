@@ -5,9 +5,13 @@
 -- (open, settings). This library does everything else: it builds the sidebar and the list, keeps
 -- their settings, owns the /fury command and the key "Show or hide the Fury sidebar".
 --
--- Every Fury addon requires it (DependsOn), so it is always loaded before them.
+-- Fury's addons list it as optional (OptionalDependsOn, since 1.3.3), so when it is installed it
+-- is loaded before them; without it they work as before, with no sidebar.
+--
+-- Being retired: Fury's Command Center replaces it. Since 1.3.4 a small pop-up says so, once per
+-- account (1.3.3 said it in chat, where it got lost among the login lines).
 
-FurysAddonMenu = { version = 132 }
+FurysAddonMenu = { version = 134 }
 local M = FurysAddonMenu
 
 local NAME = "Fury's Addons"
@@ -18,6 +22,7 @@ local BAR_SMALL = { icon = 28, pad = 2, grip = 12 }
 local BAR_BIG = { icon = 40, pad = 5, grip = 12 }
 local FALLBACK_GLYPH = "EsoUI/Art/MainMenu/menuBar_collections_up.dds"
 local TITLE_ICON, TITLE_GAP = 30, 2
+local RETIRE_NOTICE = "Fury's Addons Menu is being replaced by Fury's Command Center soon. Nothing to do yet."
 
 ------------------------------------------------------------------------------
 -- The Fury look (the same colors and fonts as Fury's addons)
@@ -412,9 +417,28 @@ SLASH_COMMANDS["/fury"] = function(text)
     if zo_strlower(zo_strtrim(text or "")) == "menu" then M.Menu() else M.Toggle() end
 end
 
+-- The "being replaced" notice, once per account (the settings are one set for the whole PC, so
+-- the accounts that saw it are kept by name). 1.3.4: a small pop-up with an OK button, a few
+-- seconds after loading in so it does not open over the loading screen.
+local RETIRE_DIALOG = "FURYSADDONMENU_RETIRE"
+ZO_Dialogs_RegisterCustomDialog(RETIRE_DIALOG, {
+    title = { text = "Fury's Addons Menu" },
+    mainText = { text = RETIRE_NOTICE },
+    buttons = { { text = SI_OK } },
+})
+
+local function RetireNotice()
+    saved.retirePopup = saved.retirePopup or {}
+    local account = GetDisplayName()
+    if saved.retirePopup[account] then return end
+    saved.retirePopup[account] = true
+    zo_callLater(function() ZO_Dialogs_ShowDialog(RETIRE_DIALOG) end, 5000)
+end
+
 local function OnActivated()
     EVENT_MANAGER:UnregisterForEvent("FurysAddonMenu", EVENT_PLAYER_ACTIVATED)
     StartBar()
+    RetireNotice()
 end
 
 local function OnLoaded(_, name)
