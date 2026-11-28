@@ -8,10 +8,10 @@
 -- Fury's addons list it as optional (OptionalDependsOn, since 1.3.3), so when it is installed it
 -- is loaded before them; without it they work as before, with no sidebar.
 --
--- Being retired: Fury's Command Center replaces it. Since 1.3.4 a small pop-up says so, once per
--- account (1.3.3 said it in chat, where it got lost among the login lines).
+-- Retired: Fury's Command Center replaces it. 1.4.0 is the final version. It still works as
+-- before, and a small pop-up, once per account, says to uninstall it and get Command Center.
 
-FurysAddonMenu = { version = 134 }
+FurysAddonMenu = { version = 140 }
 local M = FurysAddonMenu
 
 local NAME = "Fury's Addons"
@@ -22,7 +22,8 @@ local BAR_SMALL = { icon = 28, pad = 2, grip = 12 }
 local BAR_BIG = { icon = 40, pad = 5, grip = 12 }
 local FALLBACK_GLYPH = "EsoUI/Art/MainMenu/menuBar_collections_up.dds"
 local TITLE_ICON, TITLE_GAP = 30, 2
-local RETIRE_NOTICE = "Fury's Addons Menu is being replaced by Fury's Command Center soon. Nothing to do yet."
+local RETIRE_NOTICE = "Fury's Addons Menu has been retired. Fury's Command Center replaces it.\n\nIn Minion, uninstall Fury's Addons Menu and search for Fury's Command Center."
+local COMMAND_CENTER_URL = "https://www.esoui.com/downloads/info5131.html"
 
 ------------------------------------------------------------------------------
 -- The Fury look (the same colors and fonts as Fury's addons)
@@ -417,21 +418,25 @@ SLASH_COMMANDS["/fury"] = function(text)
     if zo_strlower(zo_strtrim(text or "")) == "menu" then M.Menu() else M.Toggle() end
 end
 
--- The "being replaced" notice, once per account (the settings are one set for the whole PC, so
--- the accounts that saw it are kept by name). 1.3.4: a small pop-up with an OK button, a few
--- seconds after loading in so it does not open over the loading screen.
+-- The "retired" notice, once per account (the settings are one set for the whole PC, so the
+-- accounts that saw it are kept by name). A small pop-up a few seconds after loading in, so it
+-- does not open over the loading screen. 1.4.0 keeps its list under a new name (retiredPopup),
+-- so accounts that saw the 1.3.4 "being replaced" pop-up see this one once too.
 local RETIRE_DIALOG = "FURYSADDONMENU_RETIRE"
 ZO_Dialogs_RegisterCustomDialog(RETIRE_DIALOG, {
-    title = { text = "Fury's Addons Menu" },
+    title = { text = "Fury's Addons Menu (Retired)" },
     mainText = { text = RETIRE_NOTICE },
-    buttons = { { text = SI_OK } },
+    buttons = {
+        { text = "Command Center page", callback = function() RequestOpenUnsafeURL(COMMAND_CENTER_URL) end },
+        { text = SI_OK },
+    },
 })
 
 local function RetireNotice()
-    saved.retirePopup = saved.retirePopup or {}
+    saved.retiredPopup = saved.retiredPopup or {}
     local account = GetDisplayName()
-    if saved.retirePopup[account] then return end
-    saved.retirePopup[account] = true
+    if saved.retiredPopup[account] then return end
+    saved.retiredPopup[account] = true
     zo_callLater(function() ZO_Dialogs_ShowDialog(RETIRE_DIALOG) end, 5000)
 end
 

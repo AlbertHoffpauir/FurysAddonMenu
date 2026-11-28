@@ -1,8 +1,8 @@
-## Title: Fury's Addons Menu (Being retired)
-## Description: Library for Fury's addons: the Fury sidebar, the /fury addons list, the sidebar's key and its saved settings. Optional for Fury's addons. Being replaced by Fury's Command Center.
+## Title: Fury's Addons Menu (Retired)
+## Description: Library for Fury's addons: the Fury sidebar, the /fury addons list, the sidebar's key and its saved settings. Retired: replaced by Fury's Command Center. In Minion, uninstall it and search for Fury's Command Center.
 ## Author: Furyous
-## Version: 1.3.4
-## AddOnVersion: 134
+## Version: 1.4.0
+## AddOnVersion: 140
 ## IsLibrary: true
 ## APIVersion: 101051 101052
 ## SavedVariables: FurysAddonMenu_SV

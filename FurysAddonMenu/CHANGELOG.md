@@ -1,5 +1,10 @@
 # Fury's Addons Menu changelog
 
+## 1.4.0 (final version)
+- **Retired.** Fury's Command Center replaces this library. Each account sees one small pop-up about it, once: in Minion, uninstall Fury's Addons Menu and search for Fury's Command Center. Its "Command Center page" button opens the ESOUI page.
+- The sidebar and `/fury` still work as before until you uninstall it. Fury's addons don't need it.
+- Its name in the add-ons list is now "Fury's Addons Menu (Retired)". No more updates.
+
 ## 1.3.4
 - **Being retired.** Fury's Command Center will replace this library soon. Each account sees one small pop-up about it, once. Nothing to do yet.
 - Fury's addons no longer require it: they list it as optional again and work normally without it (no sidebar, no `/fury`, no title-bar icons).

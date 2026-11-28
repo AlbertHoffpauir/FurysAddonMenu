@@ -1,8 +1,8 @@
-# Fury's Addons Menu
+# Fury's Addons Menu (Retired)
 
 **AI disclosure:** This addon's code was written with the assistance of an AI coding assistant (Claude by Anthropic), working from my designs and instructions. I test every release in game on my own characters before it goes up, and I maintain it. Please report any problem in the comments on ESOUI or in the issues here.
 
-> **Being retired:** Fury's Addons Menu will soon be replaced by Fury's Command Center. Nothing to do yet: Fury's addons no longer require this library and work fine without it. Keep it for now if you like the Fury sidebar; I'll post here when Command Center is ready.
+> **Retired:** Fury's Addons Menu has been replaced by [Fury's Command Center](https://www.esoui.com/downloads/info5131.html). 1.4.0 is the final version and gets no more updates. **What to do:** in Minion, uninstall Fury's Addons Menu and search for Fury's Command Center. Fury's addons don't need this library and work fine without it.
 
 A library for **Fury's addons** in The Elder Scrolls Online. It runs the **Fury sidebar**: a slim bar with one icon per Fury addon you have installed, the `/fury` addons list, and the other Fury addons' icons in each Fury window's title bar, so any of them is one click away.
 
@@ -10,7 +10,7 @@ Optional for every Fury addon: they all work without it, and with it you get the
 
 ## Downloads
 
-Get it from ESOUI or Minion: search for "Fury's Addons Menu". The same files are in [`FurysAddonMenu/`](FurysAddonMenu/) here, and as [FurysAddonMenu-1.3.4.zip](https://github.com/AlbertHoffpauir/FurysAddonMenu/raw/main/downloads/FurysAddonMenu-1.3.4.zip). To install by hand, copy the `FurysAddonMenu` folder to `Documents/Elder Scrolls Online/live/AddOns/`.
+Get it from ESOUI or Minion: search for "Fury's Addons Menu". The same files are in [`FurysAddonMenu/`](FurysAddonMenu/) here, and as [FurysAddonMenu-1.4.0.zip](https://github.com/AlbertHoffpauir/FurysAddonMenu/raw/main/downloads/FurysAddonMenu-1.4.0.zip). To install by hand, copy the `FurysAddonMenu` folder to `Documents/Elder Scrolls Online/live/AddOns/`.
 
 ## What it does
 
@@ -32,7 +32,7 @@ Everything starts turned off.
 
 ## For addon authors
 
-It is being retired, so please don't build new addons on it. Fury's addons list it as `## OptionalDependsOn: FurysAddonMenu` and only call it when `FurysAddonMenu` exists:
+It is retired, so please don't build new addons on it. Fury's addons list it as `## OptionalDependsOn: FurysAddonMenu` and only call it when `FurysAddonMenu` exists:
 
 - `FurysAddonMenu:Register({ name = "My Addon", glyph = "path/to/icon_up.dds", open = function() ... end, settings = function() ... end })` once while your addon loads. The sidebar and the list are built when the first character enters the world.
 - `FurysAddonMenu:TitleIcons(window, { skip = "My Addon", label = titleLabel, version = versionLabel, rightOf = leftmostRightControl, reserve = 0, start = startButton })` puts the other registered addons' icons in a window's title bar the first time it shows.

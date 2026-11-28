@@ -6,11 +6,13 @@
 [*][COLOR="#B4B0D8"]License: PolyForm Noncommercial 1.0.0. Free to use and share; selling it needs a separate license from the author.[/COLOR]
 [/LIST][/QUOTE]
 
-[CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Addons Menu[/B][/COLOR][/FONT][/SIZE]
-[SIZE="3"][COLOR="#5CC2FF"][I]The Fury sidebar and addons list, in one place.[/I][/COLOR][/SIZE][/CENTER]
-[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [COLOR="#A08CFF"][B]Addons Menu[/B][/COLOR][/SIZE][/CENTER]
+[CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Addons Menu (Retired)[/B][/COLOR][/FONT][/SIZE]
+[SIZE="3"][COLOR="#5CC2FF"][I]Retired: replaced by Fury's Command Center.[/I][/COLOR][/SIZE][/CENTER]
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [COLOR="#A08CFF"][B]Addons Menu[/B][/COLOR][/SIZE][/CENTER]
 
-[QUOTE][COLOR="#5CC2FF"][B]Being retired:[/B][/COLOR] Fury's Addons Menu will soon be replaced by Fury's Command Center. Nothing to do yet: Fury's addons no longer require this library and work fine without it. Keep it for now if you like the Fury sidebar; I'll post here when Command Center is ready.[/QUOTE]
+[QUOTE][COLOR="#5CC2FF"][B]Retired:[/B][/COLOR] Fury's Addons Menu has been replaced by [URL="https://www.esoui.com/downloads/info5131.html"][B]Fury's Command Center[/B][/URL]. 1.4.0 is the final version and gets no more updates.
+[B]What to do:[/B] in Minion, uninstall Fury's Addons Menu and search for Fury's Command Center. Fury's addons don't need this library and work fine without it.[/QUOTE]
+[I]What it used to do, for anyone still running it:[/I]
 A library for [B]Fury's addons[/B]. It runs the [B]Fury sidebar[/B]: a slim bar with one icon per Fury addon you have installed, the [FONT="Courier New"][B]/fury[/B][/FONT] addons list, and the other Fury addons' icons in each Fury window's title bar, so any of them is one click away.
 
 [B]Optional for every Fury addon:[/B] they all work without it, and with it you get the sidebar and [FONT="Courier New"][B]/fury[/B][/FONT].
@@ -35,7 +37,7 @@ Everything starts turned off.
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]For addon authors[/B][/COLOR][/FONT][/SIZE]
-It is being retired, so please don't build new addons on it. Fury's addons list it as [FONT="Courier New"]## OptionalDependsOn: FurysAddonMenu[/FONT] and, only when it is installed, call [FONT="Courier New"]FurysAddonMenu:Register({ name, glyph, open, settings })[/FONT] once while your addon loads (glyph is an _up.dds texture, open and settings are functions). [FONT="Courier New"]FurysAddonMenu:TitleIcons(window, opts)[/FONT] adds the other addons' icons to a window's title bar.
+It is retired, so please don't build new addons on it. Fury's addons list it as [FONT="Courier New"]## OptionalDependsOn: FurysAddonMenu[/FONT] and, only when it is installed, call [FONT="Courier New"]FurysAddonMenu:Register({ name, glyph, open, settings })[/FONT] once while your addon loads (glyph is an _up.dds texture, open and settings are functions). [FONT="Courier New"]FurysAddonMenu:TitleIcons(window, opts)[/FONT] adds the other addons' icons to a window's title bar.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Bugs, ideas and source[/B][/COLOR][/FONT][/SIZE]
 Bug reports and ideas are welcome in the comments.
