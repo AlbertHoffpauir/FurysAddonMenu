@@ -10,7 +10,7 @@ Every Fury addon requires it, like LibAddonMenu-2.0. Install it from ESOUI or Mi
 
 ## Downloads
 
-Get it from ESOUI or Minion: search for "Fury's Addons Menu". The same files are in [`FurysAddonMenu/`](FurysAddonMenu/) here, and as [FurysAddonMenu-1.3.1.zip](https://github.com/AlbertHoffpauir/FurysAddonMenu/raw/main/downloads/FurysAddonMenu-1.3.1.zip). To install by hand, copy the `FurysAddonMenu` folder to `Documents/Elder Scrolls Online/live/AddOns/`.
+Get it from ESOUI or Minion: search for "Fury's Addons Menu". The same files are in [`FurysAddonMenu/`](FurysAddonMenu/) here, and as [FurysAddonMenu-1.3.2.zip](https://github.com/AlbertHoffpauir/FurysAddonMenu/raw/main/downloads/FurysAddonMenu-1.3.2.zip). To install by hand, copy the `FurysAddonMenu` folder to `Documents/Elder Scrolls Online/live/AddOns/`.
 
 ## What it does
 

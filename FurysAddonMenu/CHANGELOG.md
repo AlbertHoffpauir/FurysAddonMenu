@@ -1,5 +1,8 @@
 # Fury's Addons Menu changelog
 
+## 1.3.2
+- Its saved settings now load the standard way (ZO_SavedVars), as ESOUI's reviewers asked. They are moved over by themselves the first time you log in, so nothing changes for you.
+
 ## 1.3.1
 - Fury's addons now require this library (it used to be optional), so it shows in the game's Required Add-Ons list. No change to how it works.
 
